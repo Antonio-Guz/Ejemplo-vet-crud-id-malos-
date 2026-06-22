@@ -1,0 +1,45 @@
+/* ============================================================
+   styles.css
+   IMPORTANTE: Este archivo contiene ÚNICAMENTE los estilos
+   necesarios para la animación del menú lateral (drawer).
+   Todo lo demás se resuelve con Bootstrap.
+   ============================================================ */
+
+/* ---- Drawer / Sidebar lateral derecho ----
+   Estado CERRADO por defecto: lo sacamos de la pantalla con right: -100%.
+   Al agregar la clase .abierto pasa a right: 0 con una transición suave
+   (efecto slide-in desde la derecha). */
+.sidebar-veterinario {
+  position: fixed;
+  top: 0;
+  right: -100%;              /* Fuera de la pantalla (cerrado) */
+  width: 400px;
+  max-width: 100%;           /* En móvil ocupa todo el ancho */
+  height: 100vh;
+  z-index: 1050;             /* Por encima del contenido */
+  overflow-y: auto;          /* Scroll si el formulario crece */
+  transition: right 0.35s ease; /* La animación del slide-in */
+}
+
+/* Estado ABIERTO: se desliza hasta quedar pegado al borde derecho */
+.sidebar-veterinario.abierto {
+  right: 0;
+}
+
+/* ---- Overlay (fondo oscuro detrás del drawer) ----
+   Oculto por defecto; se muestra al abrir el drawer. */
+.overlay {
+  position: fixed;
+  inset: 0;                  /* top/right/bottom/left: 0 */
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1040;             /* Debajo del drawer, encima del contenido */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease;
+}
+
+/* Estado VISIBLE del overlay */
+.overlay.abierto {
+  opacity: 1;
+  visibility: visible;
+}
